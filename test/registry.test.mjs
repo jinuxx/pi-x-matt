@@ -110,7 +110,7 @@ test("project settings, manifest, extension and agents keep clean boundaries", a
   assert.equal(settings.subagents.disableBuiltins, true);
   assert.equal(settings.subagents.projectRootResolution, "nearest");
   assert.equal(settings.packages.length, 1);
-  assert.equal(settings.packages[0].source, "npm:pi-subagents@0.90.0");
+  assert.equal(settings.packages[0].source, "npm:pi-subagents@0.91.0");
   assert.equal(settings.packages[0].autoload, false);
   assert.ok(settings.packages[0].extensions.some((entry) => /^[+-]bundle\/index\.js$/.test(entry)));
   assert.deepEqual(settings.packages[0].skills, []);
@@ -119,7 +119,7 @@ test("project settings, manifest, extension and agents keep clean boundaries", a
 
   const manifest = JSON.parse(await readFile(join(ROOT, "package.json"), "utf8"));
   assert.equal(manifest.name, "pi-x-matt");
-  assert.equal(manifest.dependencies["pi-subagents"], "0.90.0");
+  assert.equal(manifest.dependencies["pi-subagents"], "0.91.0");
   assert.deepEqual(manifest.pi.extensions, ["./.pi/extensions/pi-matt-dispatch/index.ts"]);
   const readme = await readFile(join(ROOT, "README.md"), "utf8");
   assert.ok(readme.includes(`git:github.com/jinuxx/pi-x-matt@v${manifest.version}`), "README install tag matches package.json version");
@@ -135,7 +135,7 @@ test("project settings, manifest, extension and agents keep clean boundaries", a
     assert.match(content, /inheritSkills:\s*false/);
     assert.match(content, /skillPath:\s*\.\.\/\.\.\/skillpacks\/leaf/);
     assert.match(content, /maxSubagentDepth:\s*0/);
-    assert.doesNotMatch(content.match(/^tools:.*$/m)?.[0] ?? "", /\bsubagent\b/);
+    assert.doesNotMatch(content.match(/^tools:.*$/m)?.[0] ?? "", /\bsubagent(?:_\w+)?\b/);
   }
   const reviewer = await readFile(join(ROOT, ".pi", "agents", "matt-reviewer.md"), "utf8");
   assert.match(reviewer, /tools:.*\bgit_read\b/);
@@ -154,8 +154,8 @@ test("registry generation fails closed on invalid skills, cycles, drift, and mul
 
   await withTempProject(async (temp) => {
     const path = join(temp, "skillpacks", "leaf", "research-executor", "SKILL.md");
-    await replace(path, "name: research-executor", "name: pi-subagents");
-    await assert.rejects(() => buildRegistry(temp), /'pi-subagents' is reserved/);
+    await replace(path, "name: research-executor", "name: tdd-executor");
+    await assert.rejects(() => buildRegistry(temp), /Duplicate skill name: tdd-executor/);
   });
 
   await withTempProject(async (temp) => {

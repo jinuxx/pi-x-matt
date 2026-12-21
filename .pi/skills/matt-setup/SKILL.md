@@ -8,7 +8,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: ""
   pi-upstream-path: skills/engineering/setup-matt-pocock-skills/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Setup Matt Pocock Skills
@@ -23,7 +23,7 @@ metadata:
 2. 根目录 `AGENTS.md` 作为共享工程规范只读；检查 `.pi/APPEND_SYSTEM.md` 与全局同名文件是否影响本地入口加载，不创建其他 harness 指令文件。
 3. `.x-matt/agents/`、`.x-matt/work/`、`.x-matt/context/`、`.x-matt/adr/`、`.x-matt/research/` 与 `.x-matt/prototypes/`。
 4. 使用 Pi 为已加载 `matt-setup` 提供的绝对 skill `location`，从该 `SKILL.md` 所在目录逐级向上，定位第一个同时包含 `package.json` 与 `config/skill-registry.json` 的目录作为 package root；不得从目标项目 cwd 或目标项目的 `.pi/` 猜测 package 内容。以该 package 的 `config/skill-registry.json` 为 skill 存在性和 `scope` / `class` / `dispatch` metadata 的权威来源；`package.json#pi.skills` 只交叉核验对应 skill 路径已作为 package resource 暴露，不能用它推导 metadata。本版本 invariant 是 `triage` 未登记，`matt-wayfinder` 与 `matt-archive` 都已登记为 `parent` / `interaction` / `dispatch: none`；同一 package 的实际文件与该 invariant 不一致时停止并报告 package drift。即使尚未移植 triage，`matt-to-spec` 与 `matt-to-tickets` 仍需要 `ready-for-agent` 映射；wayfinder 已登记时 tracker 契约还必须包含可执行的 Wayfinding operations，archive 已登记时必须包含 shipped 契约。
-5. `pnpm-workspace.yaml`、`package.json#workspaces` 和真实的多包目录，只在证据充分时判断为 multi-context。
+5. 查看同一术语是否在不同业务边界中有不同定义或所有者；多个包或 workspace 本身不是多个领域上下文的证据。
 
 先总结已存在、缺失和可能复用的配置。已有 `.x-matt/agents/*.md` 时按更新处理，保留用户自定义内容，不从头覆盖。
 
@@ -54,9 +54,9 @@ Local Markdown 的 tracker 与 triage-labels 的 `resolved` 定义必须一致�
 
 ### C. Domain docs
 
-没有真实 monorepo signals 时直接采用 single-context：glossary 按需创建在 `.x-matt/context/GLOSSARY.md`，ADR 位于 `.x-matt/adr/`；setup 本身不创建空 glossary 或 ADR。只有发现真实多 context 时才询问是否采用 `.x-matt/context/GLOSSARY-MAP.md`，并把各 context 的 glossary 放在 `.x-matt/context/<context>/GLOSSARY.md`、ADR 放在 `.x-matt/adr/<context>/`。所有 Matt 管理的领域文档必须留在 `.x-matt/` 内。
+默认采用 single-context：glossary 按需创建在 `.x-matt/context/GLOSSARY.md`，ADR 位于 `.x-matt/adr/`；setup 不创建空文件。只有发现多个有不同领域模型的 [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html) 时才提议 `.x-matt/context/GLOSSARY-MAP.md`，分别使用 `.x-matt/context/<context>/GLOSSARY.md` 和 `.x-matt/adr/<context>/`。单包也可能有多个 context；多包也可能共享一个。
 
-发现 legacy `.x-matt/context/CONTEXT.md` 或 `CONTEXT-MAP.md` 时，列出精确路径并取得一次迁移批准，然后用普通 `mv` 改成 `GLOSSARY.md` / `GLOSSARY-MAP.md`（这些文件不被 Git 跟踪，不使用 `git mv`），并同步改写各自引用；未迁移时报告配置未完成，不写入指向新名称的契约，也不静默同时读取两套名称。
+发现 legacy `.x-matt/context/CONTEXT.md` 或 `CONTEXT-MAP.md` 时先核实内容和用途。只有真正的领域词表或索引才提议迁移；agent 上下文或指令文件保持原样。对词表列出精确路径并取得批准后用普通 `mv` 改成 `GLOSSARY.md` / `GLOSSARY-MAP.md`，同步更新引用；不覆盖已存在的目标，不写尚未生效的指针。
 
 ### D. 本地 Pi 入口
 
@@ -161,6 +161,8 @@ Blocked by: <仓库相对 decision ticket 路径，或 None>
 Map 使用 `active`/`cleared` 生命周期；decision ticket 使用 `open`/`claimed`/`resolved`/`out-of-scope`。claim identity 只能写入 `Claimed by`，固定为 `pi:<PI_SESSION_ID>`；`PI_SESSION_ID` 缺失时 fail closed。不得使用 metadata 字段 `Claim:`，也不得用模型名、时间戳、工作区路径或 agent 自拟字符串代替 session identity。Wayfinding operations 还必须逐项定义 blocking、frontier、claim、release、resolve、out-of-scope、fog graduation 和结果核验。
 
 GitHub/GitLab 至少定义：CLI、repo 解析、create/read、label、native blocking/sub-issue 优先级、fallback body reference、Wayfinding operations 和发布后查询核验。Other 必须达到同等可执行程度，否则停止。
+
+GitHub 的 frontier 从该 map 的 `issues/<map>/sub_issues` 分页读取，按 map 顺序筛选 open、无 assignee、无 open blocker 的子票；没有原生子票时按 map 自身的 task list 核对，不扫整个仓库。GitLab 对已获授权的 MR 评论使用 `glab mr note create`；setup 不发布评论。
 
 ## 写入与验证
 

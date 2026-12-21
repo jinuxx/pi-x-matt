@@ -8,7 +8,6 @@ import { parseDocument } from "yaml";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(SCRIPT_DIR, "..");
-const RESERVED_SKILL_NAMES = new Set(["pi-subagents"]);
 const COMMON_METADATA = [
   "pi-scope",
   "pi-class",
@@ -301,7 +300,6 @@ export async function buildRegistry(root = DEFAULT_ROOT) {
           typeof parsed.description !== "string" || !parsed.description.trim()) {
         throw new Error(`${sourcePath}: name and description must be non-empty strings`);
       }
-      if (RESERVED_SKILL_NAMES.has(parsed.name)) throw new Error(`${sourcePath}: '${parsed.name}' is reserved`);
       for (const key of COMMON_METADATA) {
         if (!(key in metadata)) throw new Error(`${sourcePath}: metadata.${key} is required`);
       }

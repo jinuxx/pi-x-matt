@@ -8,7 +8,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: matt-grilling, matt-domain-modeling, matt-to-spec
   pi-upstream-path: skills/engineering/wayfinder/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Wayfinder
@@ -39,7 +39,7 @@ real tracker 的 map 只带 `wayfinder:map`，child ticket 只带 `wayfinder:<ty
 
 每个 decision ticket 的 metadata `Type:` 只能是 `research`、`prototype`、`grilling`、`task`。`matt-research`、`matt-prototype` 与 `matt-grilling` 是 resolver skill/workflow 名，不是 `Type:` 值：
 
-- `research`（AFK）：外部一手事实阻塞决定；调用已注册 `matt-research` workflow，只消费 completion result 的 `structuredOutput`。
+- `research`（AFK）：调查外部一手事实。每张 research 票都必须阻塞至少一张使用其结论的 `grilling` 票；连边时核验。`matt-research` 的 `structuredOutput` 回答事实，不能代替后续与用户讨论取舍。
 - `prototype`（HITL）：完整读取并应用已登记的 `matt-prototype` parent，用具体 artifact 提高讨论 fidelity；先让用户确认唯一 design question 与 logic/UI branch，再调用其 workflow。用户本人必须查看并选择/评价，agent 不得代答；workflow、artifact、verdict 或 context pointer 缺失时按 tracker release 协议恢复 open/unclaimed。
 - `grilling`（HITL）：默认类型；同时应用 `matt-grilling` 与 `matt-domain-modeling`，用户必须为自己一侧的决定发声。
 - `task`（HITL/AFK）：只做阻塞某个决定的前置工作。若内容已经在交付 destination 或生产实现，说明 ticket 错型并停止。
@@ -77,7 +77,7 @@ charting 完成后停止，不进入第一个 HITL ticket。
 用户必须提供 map 的可核验 reference；Local Markdown 使用仓库相对 `map.md` 路径，不凭 effort 名、编号或相似标题猜测。每次 session：
 
 1. 只加载 map 的 low-resolution body 和 child metadata，不预加载全部答案。核对 destination、Notes、Status、parent links、ticket type 和 map 身份。
-2. 若用户指定 ticket，确认它属于该 map、仍 open、unblocked、unclaimed；否则按 tracker 的 frontier 顺序选第一张。没有 frontier 但仍有 open/claimed/fog 时报告具体阻塞，不猜下一步。
+2. 若用户指定 ticket，确认它属于该 map、仍 open、unblocked、unclaimed；否则按 tracker 的 frontier 顺序选第一张。没有 frontier 时报告未解 blocker 或 claim；如果只剩 `Not yet specified`，请用户一起把它转成问题或明确移出范围，不直接清图。
 3. **先 claim，再工作**。按 tracker 操作读取非空 `PI_SESSION_ID`，只使用 `pi:<PI_SESSION_ID>` 作为稳定 claim identity；缺失时 fail closed。写前与写后都重新读取。若期间状态、claim 或 blockers 改变，停止并报告并发冲突，不覆盖其他 session。
 4. 只读取当前 ticket 的完整 Question，以及证明相关性所需的 linked decisions。不要把整张历史重新灌入上下文。
 5. 按 `Type:` 值选择 resolver：
@@ -105,7 +105,7 @@ resolution 采用单一真相来源：
 只有同时满足以下条件，map 才能从 active 改为 cleared：
 
 - 所有 child tickets 都是 resolved 或明确 out-of-scope，没有 open、claimed 或未解析 blocker；
-- `Not yet specified` 没有仍在 destination 范围内的 fog；
+- `Not yet specified` 已空：范围内的 fog 已毕业成票，确认超出范围的项已移到 `Out of scope`；
 - 每个 resolved ticket 恰好有一个 `Decisions so far` 标题链接，每个 out-of-scope ticket 只在 `Out of scope` 出现；
 - Destination 没有被 Notes 中未经用户批准的 execution override 改写；
 - tracker 写后核验通过，且没有并发冲突。

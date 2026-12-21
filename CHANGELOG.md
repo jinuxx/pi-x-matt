@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6
+
+- 配套运行时和随包 library 升至 `pi-subagents@0.91.0`。移除已下线的同名 skill 保留规则，说明拆分工具和失效配置项；继续通过公共 RPC 派发，保留 leaf 权限与显式 lane 超时。
+- Matt 来源从 `abeeaf95` 更新到 `6634aff3`。移植 research → grilling 的阻塞关系、清图条件、bounded-context 布局、术语关系与 ADR 替换、原型分支规程和 TDD 的 mock 漂移检查。
+- 单票按需评审默认覆盖本次切片的所有提交，显式提交前评审仍可用；无 parent 的远端票不写空 Parent 节。本地 tracker 字段、批次建议型评审与外部发布授权边界不变。
+
 ## 0.3.5
 
 - **防长批次压缩后漏掉整批收尾**：在 `matt-implement` 与 `matt-implement-spec` 补充收尾核对提醒，明确全部票标为 `resolved` 后不得直接宣布结束，须完成跨全票全量回归测试与 `committed` 集成评审；对超过 5 票的超大提交批次，允许按业务阶段拆分为 2~3 次提交区间评审以避免单份 diff 过巨。

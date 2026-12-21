@@ -37,4 +37,4 @@ setup 写前确认同时展示本地入口、`.x-matt/agents/` 契约、exclude 
 
 本契约不承诺抹去历史，也不能保证用户手动操作、第三方扩展、Git hook、远端日志或服务端策略完全无痕。发现这些范围的残留或强制归因时须明确报告，不能声称“绝对不会被发现”。
 
-业务项目不使用 pi-subagents 的 `share` 上传会话；secret Gist 是未列出，不是私有。使用 `0.90.0` 时，用户可在 `~/.pi/agent/extensions/subagent/config.json` 顶层 `disabledFeatures` 数组中合并 `"session-sharing"`，完整重启 Pi 后由原生 runtime 拒绝分享。该选项影响整套安装，`matt-setup` 不改用户级配置。
+业务项目不使用 pi-subagents 的 `share` 上传会话；secret Gist 是未列出，不是私有。使用 `0.91.0` 时，用户可在 `~/.pi/agent/extensions/subagent/config.json` 顶层 `disabledFeatures` 数组中合并 `"session-sharing"`，完整重启 Pi 后由原生 runtime 拒绝分享。该选项影响整套安装，`matt-setup` 不改用户级配置。

@@ -2,7 +2,7 @@
   "version": 1,
   "upstream": {
     "repository": "https://github.com/mattpocock/skills",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+    "sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
   },
   "skills": {
     "architecture-deepening-reader": {
@@ -16,9 +16,9 @@
         "architecture-vocabulary-reader"
       ],
       "sourcePath": "skillpacks/leaf/architecture-deepening-reader/SKILL.md",
-      "sourceDigest": "da14f4496eebb637b15f94c97560e3d2f05aaec003a9add27096bf64fd849dbd",
+      "sourceDigest": "30accea0e992d6e9cb1d25042f253708304a36088b4a481956bcafd7c851c25d",
       "upstreamPath": "skills/engineering/codebase-design/DEEPENING.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1"
     },
     "architecture-design": {
@@ -32,7 +32,7 @@
         "architecture-interface-design"
       ],
       "sourcePath": ".pi/skills/architecture-design/SKILL.md",
-      "sourceDigest": "ad1709ce642162374ae9faecde650edf91dddf7ef355a9a4ea6bb1fb32e87612",
+      "sourceDigest": "d1f8930d6472bf27e7fef9a05ed8d020fe54efad91bf45f91c3ed1683e13d659",
       "workflowPath": ".pi/skills/architecture-design/workflow.json",
       "workflowDigest": "a7e12a84767b3e2712f3d09645f7c2738aed4ca8e606bad16c082cce2535728a",
       "workflow": {
@@ -475,7 +475,7 @@
         ]
       },
       "upstreamPath": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a"
     },
     "architecture-html-report": {
@@ -487,10 +487,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/architecture-html-report/SKILL.md",
-      "sourceDigest": "3896a1896063f97d59d3b3be0acbe83e8c0f4a9b77926f7eaf9fb0798aca918d",
+      "sourceDigest": "e6a346fd31c7511a648cc1b8dc714c24cfb76c8ebff58d367e88fa09109d15b1",
       "upstreamPath": "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4"
     },
     "architecture-interface-design": {
       "name": "architecture-interface-design",
@@ -504,9 +504,9 @@
         "architecture-deepening-reader"
       ],
       "sourcePath": "skillpacks/leaf/architecture-interface-design/SKILL.md",
-      "sourceDigest": "2ec8b8689708000b9d7207ff7a26f2a57cd8a9b0340f143c4ea26aa9a09bfdf2",
+      "sourceDigest": "8f6d6e39eadf97bc2f4167d9f2083e5797335f61e35f3989cfdd8516e4e2c353",
       "upstreamPath": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a"
     },
     "architecture-scan": {
@@ -520,7 +520,7 @@
         "architecture-scan-executor"
       ],
       "sourcePath": ".pi/skills/architecture-scan/SKILL.md",
-      "sourceDigest": "dc5cc4fc107b06ab4c75dd795533cd4c99a843dd8f89b28091eaca250a71f544",
+      "sourceDigest": "4d15cc20597421c0664ca92cdb983ff74d57d408d2ac4600413616882fdd7df1",
       "workflowPath": ".pi/skills/architecture-scan/workflow.json",
       "workflowDigest": "15d022da43c04d6b50a4f3482fdaa827fec863111e7d8ae5774d0f05d060f5a5",
       "workflow": {
@@ -720,8 +720,8 @@
         ]
       },
       "upstreamPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2"
     },
     "architecture-scan-executor": {
       "name": "architecture-scan-executor",
@@ -735,10 +735,10 @@
         "architecture-html-report"
       ],
       "sourcePath": "skillpacks/leaf/architecture-scan-executor/SKILL.md",
-      "sourceDigest": "aa810df3bee14adbfab0744c2e59f682e405670175fbfec69dcb113dcd1c7239",
+      "sourceDigest": "a940a12a5c73f9769b96288e236370dda01efcb85e34cc7fddc1f6bcfb072e48",
       "upstreamPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2"
     },
     "architecture-vocabulary-reader": {
       "name": "architecture-vocabulary-reader",
@@ -749,9 +749,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/architecture-vocabulary-reader/SKILL.md",
-      "sourceDigest": "82497aa73b547d87f00f51e0d6659b10e5b8dd3a813de55c4bff2fc0aaca49f4",
+      "sourceDigest": "b9bbdaae523aa7a5a15f3cc9a7e3192f0e4cd3362cd3ac4ba1fe482c392c4163",
       "upstreamPath": "skills/engineering/codebase-design/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
     },
     "codebase-design": {
@@ -763,9 +763,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/codebase-design/SKILL.md",
-      "sourceDigest": "d96d7ef6a21f72fa4f5e5883fd2cadadf380a5b43812e40c00a573811f44bafb",
+      "sourceDigest": "13a7f84f4ccac9c043095d505c90e3779d3f7fe1ab5be59c5ccb77132909a8dc",
       "upstreamPath": "skills/engineering/codebase-design/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
     },
     "matt-archive": {
@@ -777,9 +777,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": ".pi/skills/matt-archive/SKILL.md",
-      "sourceDigest": "a8c531c5f40c34ef45cec892d3aac5c92307136c30d815e6197fd4a4f194b2d3",
+      "sourceDigest": "43225ad9441a03dcdf1bbe873805b33d1cad088e38f2378ba747fa0563dad7c6",
       "upstreamPath": "docs/engineering/to-spec.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "f623ea0bbe94e9b314657dd0c9da4c4b7dbb71830cba78af7c2bb70ca79ffa90"
     },
     "matt-code-review": {
@@ -794,7 +794,7 @@
         "review-spec"
       ],
       "sourcePath": ".pi/skills/matt-code-review/SKILL.md",
-      "sourceDigest": "aeddbcb7fe05550dd85c5fe847c411c6435606e6ae9acc20547f7e35337fc107",
+      "sourceDigest": "b6d01c478c20fe7a0ac50752f7da1069fcb56c20f1ff0746c3e4d5a24d57544d",
       "workflowPath": ".pi/skills/matt-code-review/workflow.json",
       "workflowDigest": "9ce2fb4ce9a68bd8c01c4a40d8c7843dd58b53c7a04ef395ee93a500e6705b76",
       "workflow": {
@@ -1003,8 +1003,8 @@
         ]
       },
       "upstreamPath": "skills/engineering/code-review/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"
     },
     "matt-diagnosing-bugs": {
       "name": "matt-diagnosing-bugs",
@@ -1017,9 +1017,9 @@
         "matt-implement"
       ],
       "sourcePath": ".pi/skills/matt-diagnosing-bugs/SKILL.md",
-      "sourceDigest": "32868e86ed79f3e7f5e78314ce7351dd9da7818b3bc5f0c26617236425202403",
+      "sourceDigest": "8f54e7b6aa666d103c6d6f63824e19abf86096a5e9a7c9c8a262946024979b62",
       "upstreamPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d"
     },
     "matt-domain-modeling": {
@@ -1031,10 +1031,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": ".pi/skills/matt-domain-modeling/SKILL.md",
-      "sourceDigest": "fb1bdf1512ad421dcf81da8031c0de77e7afc053c345469bbf36d437e0870092",
+      "sourceDigest": "c0314ef94d837227b0791562b3dc22b14dccc694d29c1a5499954990a49fa2c9",
       "upstreamPath": "skills/engineering/domain-modeling/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092"
     },
     "matt-grill-with-docs": {
       "name": "matt-grill-with-docs",
@@ -1048,9 +1048,9 @@
         "matt-domain-modeling"
       ],
       "sourcePath": ".pi/skills/matt-grill-with-docs/SKILL.md",
-      "sourceDigest": "b85fbfc28db64dbf4d72c0afb324ee65bba5d15eb29deffed49ce28ec7a980b5",
+      "sourceDigest": "55fec49f8cb9f61712946b278ee6159e2f3818352b3a5c103abb788269e93800",
       "upstreamPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
     },
     "matt-grilling": {
@@ -1062,10 +1062,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": ".pi/skills/matt-grilling/SKILL.md",
-      "sourceDigest": "9837a4ab4249b475cff6a02a9e0845cfe95ceb0321696cf4b698858a615b31cb",
+      "sourceDigest": "f58099e6e1175344148c6411b7938160ca0e1d24191a07bf9e91d3d166234366",
       "upstreamPath": "skills/productivity/grilling/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
     },
     "matt-implement": {
       "name": "matt-implement",
@@ -1078,10 +1078,10 @@
         "matt-domain-modeling"
       ],
       "sourcePath": ".pi/skills/matt-implement/SKILL.md",
-      "sourceDigest": "339f3df37b8fc3efc288c5e4f1b5a2771b47da4eda8075dcf1ed48d50147f909",
+      "sourceDigest": "77ac569933cca0a3813ce3f4583507f6606224cb2503bfd0ea6e5208d276613c",
       "upstreamPath": "skills/engineering/implement/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb"
     },
     "matt-implement-spec": {
       "name": "matt-implement-spec",
@@ -1094,10 +1094,10 @@
         "matt-implement"
       ],
       "sourcePath": ".pi/skills/matt-implement-spec/SKILL.md",
-      "sourceDigest": "86f3c09eee51c5b57b032ffd906fd9cb76e2a292e98b0acda80bb256260a9f00",
+      "sourceDigest": "d98c47d4c6d51ab2fd476084fa48a7fd65a15fb8b9c699c2da28eeecf96babef",
       "upstreamPath": "skills/engineering/implement-spec/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "1993a473cec40ac85d081c112cdffdc63ec3267c2e412055ad09e013a2f623d1"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0"
     },
     "matt-improve-codebase-architecture": {
       "name": "matt-improve-codebase-architecture",
@@ -1111,10 +1111,10 @@
         "matt-domain-modeling"
       ],
       "sourcePath": ".pi/skills/matt-improve-codebase-architecture/SKILL.md",
-      "sourceDigest": "4111161691ce4009ac9e3f1f3b102dbbee46b3276bb380dde5af482528b3710b",
+      "sourceDigest": "e0a04d3783aaad99d2ca6541a41a3d67ca639ce5ad4a0a6bb1f81973a2aa6c7d",
       "upstreamPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2"
     },
     "matt-prototype": {
       "name": "matt-prototype",
@@ -1127,7 +1127,7 @@
         "prototype-executor"
       ],
       "sourcePath": ".pi/skills/matt-prototype/SKILL.md",
-      "sourceDigest": "c6e0352fb895e2af0ef710e7a650c3c155c26fd21b149a5e7b9cb31c64e13022",
+      "sourceDigest": "0749b26132a46063cc743d30b26c8b43de54817710a44de628927ed3f8f81b74",
       "workflowPath": ".pi/skills/matt-prototype/workflow.json",
       "workflowDigest": "96e373948522323f6c149123ee2285094099adbb7f75f6a5990a14e7da8e6b0d",
       "workflow": {
@@ -1287,8 +1287,8 @@
         ]
       },
       "upstreamPath": "skills/engineering/prototype/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
     },
     "matt-research": {
       "name": "matt-research",
@@ -1301,7 +1301,7 @@
         "research-executor"
       ],
       "sourcePath": ".pi/skills/matt-research/SKILL.md",
-      "sourceDigest": "1e432dcd68cad302316f1577ebbc8db8577e05910b1605e0ccc654c9798c98e6",
+      "sourceDigest": "0077c15163e39ab89e045b593f146a1eaabffa9fe6ede35545a848607b135942",
       "workflowPath": ".pi/skills/matt-research/workflow.json",
       "workflowDigest": "2bc068668a306589d091ece62dc0ae86bf646fa95e321ca101dbeccc7744d6bd",
       "workflow": {
@@ -1397,7 +1397,7 @@
         ]
       },
       "upstreamPath": "skills/engineering/research/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
     },
     "matt-setup": {
@@ -1409,10 +1409,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": ".pi/skills/matt-setup/SKILL.md",
-      "sourceDigest": "3b705e5860aae21c1cec46fedf5871f346d92d84d5be057e9af7615c9bb192f3",
+      "sourceDigest": "d8792c26f152d3c1b175c85e608458b8903e8fb5f6bcdc49602f1ec3a167673a",
       "upstreamPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd"
     },
     "matt-tdd": {
       "name": "matt-tdd",
@@ -1425,7 +1425,7 @@
         "tdd-executor"
       ],
       "sourcePath": ".pi/skills/matt-tdd/SKILL.md",
-      "sourceDigest": "37a7abe2330331f255bda3403b4fe1de27b9f7b11267147ec69b9cd0d6e7492a",
+      "sourceDigest": "f0816ef15fe17cb0761f0a3cc40e2d5e9c444bb131d9b7f45b846c27efdab923",
       "workflowPath": ".pi/skills/matt-tdd/workflow.json",
       "workflowDigest": "41644c83796cbc17f2e6d55d602225e6d0ed39f8d5ea838d12c9925323e94550",
       "workflow": {
@@ -1591,8 +1591,8 @@
         ]
       },
       "upstreamPath": "skills/engineering/tdd/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de"
     },
     "matt-to-spec": {
       "name": "matt-to-spec",
@@ -1603,9 +1603,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": ".pi/skills/matt-to-spec/SKILL.md",
-      "sourceDigest": "6cbe50862284a21b3396fa38843062e5a4de117b43bbd93bf28cd354ccab75f1",
+      "sourceDigest": "70b833f4f90640c299a0e3017652d75ee737a7652ad84786671d8ae97f70182e",
       "upstreamPath": "skills/engineering/to-spec/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088"
     },
     "matt-to-tickets": {
@@ -1617,10 +1617,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": ".pi/skills/matt-to-tickets/SKILL.md",
-      "sourceDigest": "90becdcb9e8119076eb92a84886edfbcf874844a512dfdef78f1f2fb44cb3b79",
+      "sourceDigest": "09a6c174a94ae82b18337d79a062a9d5db32d58f098a9bc832ee4565f1864b05",
       "upstreamPath": "skills/engineering/to-tickets/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1"
     },
     "matt-wayfinder": {
       "name": "matt-wayfinder",
@@ -1635,10 +1635,10 @@
         "matt-to-spec"
       ],
       "sourcePath": ".pi/skills/matt-wayfinder/SKILL.md",
-      "sourceDigest": "33316aeebc8d55e287c99cc12d449c018f656a466e935b691800cb851b8bc6a4",
+      "sourceDigest": "34e3119c8eb83c25d158fd47ca2f6bc75bee17635c896c5d0cce11de713c7ec5",
       "upstreamPath": "skills/engineering/wayfinder/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514"
     },
     "prototype-executor": {
       "name": "prototype-executor",
@@ -1652,10 +1652,10 @@
         "prototype-ui"
       ],
       "sourcePath": "skillpacks/leaf/prototype-executor/SKILL.md",
-      "sourceDigest": "ad81e2660a842b375306b33cf081dec5d265cd804fc3ac6c416164e222fb8b3b",
+      "sourceDigest": "74d4af4210c1baaf22e5b46838b4fda8fef13d7561c89fac2ec9db1728b09a7f",
       "upstreamPath": "skills/engineering/prototype/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
     },
     "prototype-logic": {
       "name": "prototype-logic",
@@ -1666,9 +1666,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/prototype-logic/SKILL.md",
-      "sourceDigest": "fa09d9d8eb126bc89163d0aa9e48d9c5dd14a46ac340bc9acbe977f59b7f5338",
+      "sourceDigest": "7ec742543894879ff2193a26a18b674077ea7e5564cbc355de797a8aea972d29",
       "upstreamPath": "skills/engineering/prototype/LOGIC.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9"
     },
     "prototype-ui": {
@@ -1680,9 +1680,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/prototype-ui/SKILL.md",
-      "sourceDigest": "1bd13adc70264889c00bc720cd8504afafa7dba093df77617fa04234493cbe55",
+      "sourceDigest": "5c713920e8487bd8680052aafe2512f9edfbc83d32239fd73eeeb2e3b81f0fab",
       "upstreamPath": "skills/engineering/prototype/UI.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3"
     },
     "research-executor": {
@@ -1694,9 +1694,9 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/research-executor/SKILL.md",
-      "sourceDigest": "17a0718a5e0ed37dd7b3faf2ac4eeee9e3b048bc5eab9e83adc97667e03485da",
+      "sourceDigest": "dda1e1ad90846e031480f37c2d8eff92d53bb099e98fe09e449d221900c77852",
       "upstreamPath": "skills/engineering/research/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
     },
     "review-spec": {
@@ -1708,10 +1708,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/review-spec/SKILL.md",
-      "sourceDigest": "4c0754b780387fee16dc9fed7a4656c74155f73f5bdb906e7e5496d042f80d9e",
+      "sourceDigest": "05b2ff216b9da6bdf6b6aff3625e1fef60fad36ce4700c142c48d36c0f57f6b4",
       "upstreamPath": "skills/engineering/code-review/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"
     },
     "review-standards": {
       "name": "review-standards",
@@ -1722,10 +1722,10 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/review-standards/SKILL.md",
-      "sourceDigest": "2ddda8267cd1cc3491060ea88077e1eaaad9bddc16cb6b8ecd7dd5411b9c10a8",
+      "sourceDigest": "6d8979479164997e9e00fbeb106d59d23a9d19966cd2403187ffd92fab607269",
       "upstreamPath": "skills/engineering/code-review/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"
     },
     "tdd-executor": {
       "name": "tdd-executor",
@@ -1738,10 +1738,10 @@
         "codebase-design"
       ],
       "sourcePath": "skillpacks/leaf/tdd-executor/SKILL.md",
-      "sourceDigest": "865856812cb8c33797730882ae1521b743c10e1f718d6c9f4deec63578ac104e",
+      "sourceDigest": "3095a6b128af067b89e8e9ffef53cdf807e78e8f91fcd98350591e916f325306",
       "upstreamPath": "skills/engineering/tdd/SKILL.md",
-      "upstreamSha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "upstreamDigest": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0"
+      "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "upstreamDigest": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de"
     }
   }
 }

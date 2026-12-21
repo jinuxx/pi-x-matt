@@ -9,11 +9,11 @@ v0.3.0 回归“**确定性测试做门禁，LLM Review 做建议，人类始终
 
 ## 安装与配置
 
-要求 Pi `1.2.0+`、Node.js `22.19.0+`，配套固定 `pi-subagents@0.90.0`：
+要求 Pi `1.2.0+`、Node.js `22.19.0+`，配套固定 `pi-subagents@0.91.0`：
 
 ```bash
-pi install -l npm:pi-subagents@0.90.0
-pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.5
+pi install -l npm:pi-subagents@0.91.0
+pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.6
 ```
 
 若要保持最小加载（不加载 `pi-subagents` 自带 skills/prompts/builtin agents），在目标项目 `.pi/settings.json` 中使用：
@@ -22,7 +22,7 @@ pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.5
 {
   "packages": [
     {
-      "source": "npm:pi-subagents@0.90.0",
+      "source": "npm:pi-subagents@0.91.0",
       "autoload": false,
       "extensions": ["+bundle/index.js"],
       "skills": [],
@@ -38,6 +38,10 @@ pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.5
 ```
 
 升级 extension 或 `lib/*.mjs` 后请完整重启 Pi 并恢复会话；仅修改 `SKILL.md` 时使用 `/reload`。
+
+从 `pi-subagents 0.90` 迁移：删除旧配置键 `toolActivation`、`toolDescriptionMode`、`waitTool`，否则 0.91 会拒绝加载。自定义提示或权限规则若引用 `subagents_enable`、`bg_wait`、`subagent_supervisor` 或要求加载 `pi-subagents` skill，也要更新：直接查询、等待、回复分别由 `subagent_status`、`subagent_wait`、`subagent_reply` 负责。Matt 工作流仍用 `pi_matt_dispatch`，无需给 leaf agent 开放这些工具。
+
+0.91 的交互式后台任务在**未指定**超时时改为定期提醒；Matt 各 lane 有明确的硬时限（TDD 写者 45 分钟），不会因此无限延长。完成通知只是预览，评审和交付仍以完整结构化结果为准。
 
 建议在用户级 `~/.pi/agent/extensions/subagent/config.json` 中配置 `"autoResume": false`（避免重启后意外重放）与 `"disabledFeatures": ["session-sharing"]`（禁用 Gist 分享）。
 

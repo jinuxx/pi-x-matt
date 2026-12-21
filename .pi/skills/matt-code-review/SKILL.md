@@ -5,7 +5,7 @@ metadata:
   pi-scope: parent
   pi-class: orchestration
   pi-upstream-path: skills/engineering/code-review/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Code Review
@@ -19,6 +19,7 @@ metadata:
 1. **确定评审范围**：
    - **未提交工作区改动**：传 `reviewScope: { kind: "worktree" }`，由宿主统一采集一份共享 Evidence Pack。
    - **已提交历史范围**：传 `reviewScope: { kind: "committed", fixedPoint: "<ref>" }`，由宿主固定 `F..HEAD` 从 Git 对象库采集共享 Evidence Pack。
+   - **两种范围都被点名**：分别采集上述两份报告，标明已提交范围和当前工作区（含非忽略的未跟踪文件）。不要假定 `committed` 会读取工作区，也不要把两份报告当成一个净 diff；用户只要求其一时不扩大范围。
    - **指定文件（非 Git）**：省略 `reviewScope`，在 `task` 中明确列出目标文件路径。
 2. **准备 Standards 轴材料**：搜索仓库中规范文档（如有 `CODING_STANDARDS.md`、`CONTRIBUTING.md`、`AGENTS.md` 必须列入），把适用条款与隐私/安全关注点放入 `laneTasks.standards`。
 3. **准备 Spec 轴材料**：按 `.x-matt/agents/issue-tracker.md` 读取对应 active ticket 或 parent spec 验收条款（默认跳过 `.x-matt/work/shipped/`），放入 `laneTasks.spec`；若本次改动无对应规格，注明“无可用 spec”。

@@ -7,7 +7,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: ""
   pi-upstream-path: skills/productivity/grilling/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Grilling
@@ -29,7 +29,7 @@ metadata:
 
 ## 完成与衔接
 
-Frontier 为空时，汇总目标、范围、非目标、已确认决定与显著风险，使用 `ask_user_question` 请用户确认理解并选择下一步：
+只有 frontier 为空，且支撑决定的事实均已查证，才汇总目标、范围、非目标、已确认决定与显著风险，使用 `ask_user_question` 请用户确认理解并选择下一步。资料尚未返回时先等待；无法核实时说明缺口，不把假设当作已解决的事实。
 
 - **直接开始实现**（适用于范围清晰、可在当前会话完成的单 slice）：确认后可直接衔接 `matt-implement`；
 - **生成 spec 并拆 tickets**（适用于多流程、跨会话或较复杂改动）：确认后可直接衔接 `matt-to-spec`；

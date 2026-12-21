@@ -8,7 +8,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: ""
   pi-upstream-path: skills/engineering/to-tickets/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # To Tickets
@@ -17,7 +17,7 @@ metadata:
 
 ## 前置条件
 
-1. 读取目标 active spec（Local Markdown 位于 `.x-matt/work/<feature-slug>/spec.md`，`Type: spec`、`Status: spec-ready`，跳过 `.x-matt/work/shipped/`）、相关代码与领域文档。
+1. 有 parent spec 时读取其标题和完整 active 正文（Local Markdown 位于 `.x-matt/work/<feature-slug>/spec.md`，`Type: spec`、`Status: spec-ready`，跳过 `.x-matt/work/shipped/`）；无 parent 时以已确认的讨论为起点，不创建虚构的 spec。两种情况都读取相关代码与领域文档。
 2. 检查 `.x-matt/agents/issue-tracker.md` 与 `.x-matt/agents/triage-labels.md`；缺失时提示先运行 `matt-setup`。
 3. 应用[业务项目隐私契约](../matt-setup/privacy.md)：业务项目 `.x-matt/` 仅本地保存，不暂存不提交；Local Markdown 读取非空 `PI_SESSION_ID` 写入 `Source session`。
 
@@ -37,5 +37,5 @@ metadata:
    - Local Markdown 写入 `.x-matt/work/<feature-slug>/issues/<NN>-<slug>.md`，模板包含：
      - 头部：`Type: ticket`、`Parent: <spec 路径或 None>`、`Status: ready-for-agent`、`Source session: pi:<PI_SESSION_ID>`、`Blocked by: <路径或 None>`
      - 正文：`## What to build`、`## Acceptance criteria`、`## Comments`
-   - Remote tracker 使用 `ready-for-agent` label 与 native sub-issue / blocking edges；不关闭或修改 parent spec。
+   - Remote tracker 使用 `ready-for-agent` label 与可用的 native sub-issue / blocking edges。正文需要 `## Parent` 时用真实 parent 标题作链接；没有 parent 则省略该节。Local Markdown 的 `Parent: None` 是机器读取的字段，不能省略。不关闭或修改 parent spec。
 3. 报告 ticket 清单、frontier 与依赖图；若用户已确认继续实现，直接衔接 `matt-implement` 或 `matt-implement-spec`。

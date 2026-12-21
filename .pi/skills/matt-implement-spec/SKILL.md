@@ -8,7 +8,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: matt-implement
   pi-upstream-path: skills/engineering/implement-spec/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Implement Spec（串行轻量版）
@@ -20,7 +20,7 @@ metadata:
 1. 确认项目已配置 Local Markdown tracker 且本机 exclude 保护 `.x-matt/` 与个人 `.pi/`（应用[隐私契约](../matt-setup/privacy.md)）。
 2. 读取目标 active `spec.md`（`Type: spec`、`Status: spec-ready`，跳过 `.x-matt/work/shipped/`）及同目录下全部 `issues/*.md`。
 3. 校验依赖图：所有 blocker 为本 feature 内真实 ticket，无循环依赖；已 `resolved` 的 ticket 核对 `Implementation commit` 属于当前 `HEAD` ancestry。
-4. 检查 `git status` 干净（不含 ignored 本地资料），记录整批评审起始提交（`fixedPoint`）：新批次取当前 `HEAD` SHA；续跑时从所有已 `resolved` ticket 的 `Implementation commit` 中取 Git 祖先历史上最早提交的第一父提交（`<commit>^1`）作为默认起点并在开场汇报中一句话说明，无需停下询问。
+4. 检查 `git status` 干净（不含 ignored 本地资料），记录整批评审起始提交（`fixedPoint`）：新批次取当前 `HEAD` SHA。续跑时按 Git 祖先顺序找到最早的已 `resolved` ticket；若它记录了 `Review base`，核验其为该票 `Implementation commit` 的严格祖先后使用。单提交票未记录时取 `<commit>^1`。无法核验时暂停，不凭最后一个修复提交推测整票范围。
 5. 简明列出待执行 tickets 顺序、评审起点与各票主要验证命令后直接连续推进，不重复停下询问确认；仅在工作区不干净、依赖异常，或续跑时最早提交无父提交（根提交）/历史分叉导致无法确定评审起点时暂停澄清。向用户说明或澄清时使用通俗中文，不直接抛出 `fixedPoint` 等内部字段名。
 
 ## 串行逐票循环
@@ -40,5 +40,7 @@ metadata:
    - `laneTasks.spec` 提供完整 active parent spec 与聚合验收清单；
    - `laneTasks.standards` 提供适用工程规范与隐私/安全关注点。
 3. 将建议型双轴报告整理呈现给用户（区分 P0/P1 与 P2 建议），由用户决定是否做针对性修补或直接结束交付。
+
+如果用户另行要求更新已有 PR/MR，先核对最终提交范围和验证结果，再按实际交付重写描述、给出两轴结论及未处理项；不复制本地 tracker 路径或私有证据。发评论、改描述和转 ready 都是外部写操作，只执行获授权的动作。
 
 不自动将 parent spec 改为 `shipped`、不调用 `matt-archive`、不 push 或开 PR；归档由用户后续显式运行 `/skill:matt-archive`。

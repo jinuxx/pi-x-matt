@@ -7,7 +7,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: ""
   pi-upstream-path: skills/engineering/domain-modeling/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Domain Modeling
@@ -43,7 +43,7 @@ metadata:
 _Avoid_: <不推荐的同义词>
 ```
 
-定义应简短且有立场；只有确有替代词时才写 `_Avoid_`。自然形成多个领域簇时才增加二级分组。
+在定义中用粗体引用已有术语，让句子说清关系，例如「**发票**是针对一笔**订单**向其**客户**发出的付款请求」。只有确有替代词时才写 `_Avoid_`。
 
 ## ADR 适用范围
 
@@ -68,6 +68,8 @@ _Avoid_: <不推荐的同义词>
 ```
 
 只有状态、重要备选方案或非显然后果确有长期价值时才增加对应小节。
+
+代码说明现在怎么做，ADR 说明为什么。决定被替换时，用新 ADR 的备选方案说明旧做法及放弃原因，并让旧 ADR 指向新编号。业务项目的 ADR 不进 Git，不能照搬上游“删除旧文档，由 Git 留史”的做法。
 
 ## 写入边界
 

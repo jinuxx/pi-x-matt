@@ -79,7 +79,7 @@ test("precise MCP grants exclude ambient tools", async () => {
   }
 });
 
-test("all registered workflows pass pi-subagents@0.90.0 script validation", async () => {
+test("all registered workflows pass pi-subagents@0.91.0 script validation", async () => {
   const registry = await loadCurrentRegistry(ROOT);
   for (const name of ["matt-tdd", "matt-code-review", "matt-research", "matt-prototype", "architecture-scan", "architecture-design"]) {
     const plan = buildDispatchRequest(registry, registry.skills[name], "Sandbox check", ROOT);

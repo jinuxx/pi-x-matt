@@ -9,7 +9,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: prototype-logic, prototype-ui
   pi-upstream-path: skills/engineering/prototype/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Prototype Executor
@@ -20,7 +20,7 @@ metadata:
 
 1. 读取父任务中的唯一 design question、明确的 `logic`/`ui` branch、fixed HEAD、原 branch、既有工作区变化、允许文件、运行命令和停止条件。
 2. 核对允许文件不覆盖用户既有改动；范围、branch 或问题含糊时使用 `contact_supervisor`，不要自行默认。
-3. `logic` 只应用 `prototype-logic`；`ui` 只应用 `prototype-ui`。另一套 skill 仅用于识别边界，不混合 artifact 形状。
+3. 按已选分支完整读取并执行其私有 skill：`logic` 读 `prototype-logic`，`ui` 读 `prototype-ui`。父会话的摘要不替代分支规程，不混合两套 artifact 形状。
 4. 读取相关代码、项目说明、`.x-matt/context/` 和 `.x-matt/adr/`，复用现有依赖、route、component library 与领域词汇。
 
 ## 构建

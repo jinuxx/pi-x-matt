@@ -14,7 +14,7 @@
 
 文件不存在时静默继续；不要为满足布局而创建空文件。`domain-modeling` 会在术语确定或决定通过 ADR gate 时按需创建。
 
-如果只存在 legacy `CONTEXT.md` / `CONTEXT-MAP.md`，可按旧名读取本轮所需内容，但必须提示用户运行 `matt-setup` 迁移到 `GLOSSARY` 名称；不要同时维护两套名称，也不要把旧名当作新建文件的默认路径。
+如果只存在 legacy `CONTEXT.md` / `CONTEXT-MAP.md`，先核实它确实是领域词表或其索引，再提示用户用 `matt-setup` 迁移；不是词表的 agent 上下文文件保留原名。不要同时维护两套词表。
 
 ## Single-context 布局
 

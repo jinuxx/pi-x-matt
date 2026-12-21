@@ -7,7 +7,7 @@ metadata:
   pi-dispatch: none
   pi-depends-on: matt-implement
   pi-upstream-path: skills/engineering/diagnosing-bugs/SKILL.md
-  pi-upstream-sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+  pi-upstream-sha: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
 ---
 
 # Diagnosing Bugs
