@@ -62,9 +62,11 @@ pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.6
 | `matt-worker` | 读写与命令（优先 `apply_patch`，回退 `edit`/`write` + `bash`） | `matt-tdd`、`matt-prototype`、`architecture-scan` |
 | `matt-reviewer` | 本地只读 + `git_read`（50 次取证预算） | `matt-code-review` 的 Standards / Spec 两轴 |
 | `matt-reader` | 本地只读 | 代码库探索与 `architecture-design` 三方案比较 |
-| `matt-researcher` | `read`、`web_search`、`web_fetch` | `matt-research` |
+| `matt-researcher` | `read`、`mcp:exa/web_search_exa`、`mcp:exa/web_fetch_exa` | `matt-research` |
 
 3. **私有 leaf skills**（`skillpacks/leaf/`）：只由对应 agent 的 `skillPath` 加载，不污染父会话 catalog。
+
+仅 `matt-research` 需要名为 `exa` 的 MCP 服务，向子代理开放 `web_search_exa` 和 `web_fetch_exa` 两个直接工具即可，无需授权整个服务。
 
 ### 为子代理指定模型
 
@@ -87,6 +89,8 @@ pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.6
   - 核对 `git diff --stat` 与测试通过后，提交到当前分支并在本地把 ticket 写为 `resolved`（附 `Implementation commit: <SHA>`）。
 - **`matt-implement-spec`**：在父会话按 `Blocked by` 顺序逐票执行 `matt-implement`，全部完成后跑全量测试并调用一次 committed `matt-code-review` 做整批建议型评审。
 
+TDD 终态通知的 `receipt` 分开列出实现状态与宿主验证。运行 `node "<派发返回的 Result reader 路径>" "<该次运行的 status.json 路径>"` 读取结构化结果；大报告按 [结果读取规则](.pi/skills/matt-tdd/results.md) 分轴、分问题展开。
+
 ### 3. 建议型双轴 Code Review
 
 ```json
@@ -102,6 +106,7 @@ pi install -l git:github.com/jinuxx/pi-x-matt@v0.3.6
 ```
 
 - 支持 `reviewScope: { kind: "worktree" }`（当前工作区变更）与 `{ kind: "committed", fixedPoint: "<ref>" }`（纯 Git 对象范围 `F..HEAD`），由宿主自动生成一份共享 Evidence Pack 供两轴复用。
+- 评审指定文件或完整模块时省略 `reviewScope`，在 `task` 写明当前源码路径与问题。`task` 会发给所有选中轴，`laneTasks` 仅追加各自材料。没有独立规格时仍可按明确的用户要求或已确认契约评审；确无验收依据且未要求双轴时，只跑 `lanes: ["standards"]` 并说明原因。
 - 两轴评审为**建议型（Advisory）**：`PASS`、`ISSUES`、`NO_EVIDENCE` 均正常结算返回结构化报告，不会抛错锁死流程；由用户与父会话决定修复哪些 P0/P1、忽略哪些 P2。
 - 某轴若遇 429 或网络故障，直接传 `lanes: ["standards"]`（或 `["spec"]`）重跑该轴即可。
 

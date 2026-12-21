@@ -18,7 +18,7 @@ metadata:
 
 ## 评审方法
 
-1. **优先读 Evidence Pack**：若父任务提供了 Review Evidence Pack 路径，先读取它获取 diff、manifest 与新文件内容，避免重复运行 `git_read`。无 Pack 时再按父任务给出的范围用 `git_read` 一次取证。
+1. **按指定范围取证**：若父任务提供了 Review Evidence Pack 路径，先读取它获取 diff、manifest 与新文件内容，避免重复运行 `git_read`。无 Pack 的指定文件或模块评审以目标路径下当前源码为准，按问题定向查读，不得用最近提交或工作区 diff 替代。范围不明返回 `NO_EVIDENCE`。
 2. **按需补读**：仅在 diff 截断、符号不明或需核验直接依赖时定向 `read`/`grep`，不要扫描整个仓库。
 3. **检查重点**：
    - **仓库明确标准优先**：对照父任务提供的项目规范/AGENTS/CONTRIBUTING；自动化工具已覆盖的纯格式问题不重复报。

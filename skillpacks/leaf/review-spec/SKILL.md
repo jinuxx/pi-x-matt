@@ -18,8 +18,9 @@ metadata:
 
 ## 评审方法
 
-1. **先确认规格来源**：从父任务提供的 ticket 验收条款、parent spec 或聚合 acceptance matrix 提取可核验行为；不要读取 `.x-matt/work/shipped/` 或未声明的无关 tickets。若明确没有可用规格，直接返回 `verdict: "NO_EVIDENCE"` 并在 `notes` 说明。
+1. **先确认规格来源**：从父任务提供的 ticket 验收条款、parent spec 或聚合 acceptance matrix 提取可核验行为；也可依据父任务明确提供的用户要求、已确认的设计、接口契约或文档行为约定。实现与测试只作佐证，不反推需求。不要读取 `.x-matt/work/shipped/` 或未声明的无关 tickets。无验收依据时直接返回 `verdict: "NO_EVIDENCE"` 并在 `notes` 说明。
 2. **优先读 Evidence Pack**：若父任务提供了 Review Evidence Pack 路径，先读取它获取 diff 与变更内容；仅在截断或需核验直接调用方时定向补读，不扫描全仓。
+   无 Pack 的指定文件或模块评审按目标路径定向读取当前源码，逐项对照约定，不得用最近提交或工作区 diff 替代。没有变更基线时不推断哪些行为是本次新增。范围不明返回 `NO_EVIDENCE`。
 3. **检查三类问题**：
    - **需求遗漏**：规格要求但未实现或只做了一半的行为。
    - **范围膨胀**：diff 中出现规格未要求的额外功能或行为变更。

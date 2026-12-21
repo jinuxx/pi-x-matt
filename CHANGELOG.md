@@ -2,6 +2,9 @@
 
 ## 0.3.6
 
+- 修复 `laneTasks` 覆盖共享 `task` 导致评审偏离目标的问题。指定文件或模块时评审当前源码，按实际运行轴报告结果。
+- TDD 回执分开展示实现状态与宿主验证结果，评审回执汇总各轴结论。新增只读结果脚本，大报告可按轴、条目或页读取。
+- **Research 配置变化**：`matt-researcher` 改用名为 `exa` 的 MCP 服务，只授权 `web_search_exa`、`web_fetch_exa` 两个网络工具。其他流程不依赖 Exa。
 - 配套运行时和随包 library 升至 `pi-subagents@0.91.0`。移除已下线的同名 skill 保留规则，说明拆分工具和失效配置项；继续通过公共 RPC 派发，保留 leaf 权限与显式 lane 超时。
 - Matt 来源从 `abeeaf95` 更新到 `6634aff3`。移植 research → grilling 的阻塞关系、清图条件、bounded-context 布局、术语关系与 ADR 替换、原型分支规程和 TDD 的 mock 漂移检查。
 - 单票按需评审默认覆盖本次切片的所有提交，显式提交前评审仍可用；无 parent 的远端票不写空 Parent 节。本地 tracker 字段、批次建议型评审与外部发布授权边界不变。

@@ -17,7 +17,7 @@ metadata:
 
 - 明确目标与验收行为，确定公开**测试切入点**（从哪个入口测、能验证什么、验证不到什么）。
 - 按 [Context Pack](context-packs.md) 在 `task` 中提供简洁上下文：验收要求、相关文件指针、聚焦测试命令与隐私边界。
-- 准备可在项目根执行的聚焦验证命令列表（如单测、typecheck）传入 `verifyCommands`。
+- 准备可在项目根执行的聚焦验证命令列表（如单测、typecheck）传入 `verifyCommands`。每条命令独立从项目根启动；子项目用 `cd frontend/mobile && npm test` 等显式切换目录，不假设 `npm --prefix … exec` 会改变测试发现范围。整批全量回归留到收尾。
 - 若规格来源位于 `.x-matt/work/shipped/`，拒绝实现。
 
 ## 调度与迭代
@@ -33,6 +33,6 @@ metadata:
 ```
 
 - 在受信任项目内直接派发，不重复弹出写者确认框。
-- `matt-worker` 完成 RED→GREEN 后返回 `COMPLETE` 或 `BLOCKED`；宿主随后运行 `verifyCommands` 并把真实结果附在 `hostVerification`。
+- `matt-worker` 返回 `COMPLETE` 或 `BLOCKED`；仅实现成功且配置了 `verifyCommands` 时，宿主才执行验证并把真实结果附在 `hostVerification`。模型名无效时提示用 `/subagents-models matt-worker` 核对，不盲目重试或换模型。
 - 若测试未通过、返回 `BLOCKED` 或需要后续修复：可传 `resumeRunId` 续跑原 writer，也可省略 `resumeRunId` 直接启动新的 fresh writer，或由父会话直接修复，绝不卡死。
 - 按 [Workflow Result Reading](results.md) 核验结果与实际 `git diff`；需要独立评审时再显式调用 `matt-code-review`。

@@ -794,7 +794,7 @@
         "review-spec"
       ],
       "sourcePath": ".pi/skills/matt-code-review/SKILL.md",
-      "sourceDigest": "b6d01c478c20fe7a0ac50752f7da1069fcb56c20f1ff0746c3e4d5a24d57544d",
+      "sourceDigest": "abd5efe4df09c16226d066eefc5571d1cf961c63e4f9085a473b82b338a6d060",
       "workflowPath": ".pi/skills/matt-code-review/workflow.json",
       "workflowDigest": "9ce2fb4ce9a68bd8c01c4a40d8c7843dd58b53c7a04ef395ee93a500e6705b76",
       "workflow": {
@@ -1425,7 +1425,7 @@
         "tdd-executor"
       ],
       "sourcePath": ".pi/skills/matt-tdd/SKILL.md",
-      "sourceDigest": "f0816ef15fe17cb0761f0a3cc40e2d5e9c444bb131d9b7f45b846c27efdab923",
+      "sourceDigest": "68e260385e4b49153a73e2cd6302ff1f0fa09a7f792eb10afdb0d847ecf1d192",
       "workflowPath": ".pi/skills/matt-tdd/workflow.json",
       "workflowDigest": "41644c83796cbc17f2e6d55d602225e6d0ed39f8d5ea838d12c9925323e94550",
       "workflow": {
@@ -1694,7 +1694,7 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/research-executor/SKILL.md",
-      "sourceDigest": "dda1e1ad90846e031480f37c2d8eff92d53bb099e98fe09e449d221900c77852",
+      "sourceDigest": "2e2414938ce41a7dc987e2e2916ae39540d9c19cea2ac2f4f386bace7d2586e6",
       "upstreamPath": "skills/engineering/research/SKILL.md",
       "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
@@ -1708,7 +1708,7 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/review-spec/SKILL.md",
-      "sourceDigest": "05b2ff216b9da6bdf6b6aff3625e1fef60fad36ce4700c142c48d36c0f57f6b4",
+      "sourceDigest": "1ceb2492d948c70b1afa81538038150687e3701d5f052b12d4faccff29f1aa7c",
       "upstreamPath": "skills/engineering/code-review/SKILL.md",
       "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"
@@ -1722,7 +1722,7 @@
       "dispatch": "none",
       "dependsOn": [],
       "sourcePath": "skillpacks/leaf/review-standards/SKILL.md",
-      "sourceDigest": "6d8979479164997e9e00fbeb106d59d23a9d19966cd2403187ffd92fab607269",
+      "sourceDigest": "f9284a26ffa68c0fb2528b0931ca7584a85adb616f26463654b54363f0a9bc08",
       "upstreamPath": "skills/engineering/code-review/SKILL.md",
       "upstreamSha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "upstreamDigest": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"

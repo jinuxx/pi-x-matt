@@ -63,6 +63,17 @@ test("prepareDispatchRequest resolves leaf closures, rejects interaction parents
   assert.deepEqual(review.lanes.map((lane) => lane.key), ["standards"]);
   assert.deepEqual(review.lanes[0].skills, ["review-standards"]);
   assert.match(review.lanes[0].task, /Check coding rules/);
+  assert.match(review.lanes[0].task, /shared[\s\S]+Check coding rules/);
+
+  for (const laneTasks of [{ standards: "RULES" }, { standards: "RULES", spec: "CRITERIA" }]) {
+    const [standards, spec] = prepareDispatchRequest(registry, registry.skills["matt-code-review"],
+      "Review src/api/**, not HEAD", ROOT, { laneTasks }).lanes;
+    for (const lane of [standards, spec]) assert.ok(lane.task.includes("Review src/api/**, not HEAD"));
+    assert.match(standards.task, /RULES/);
+    assert.doesNotMatch(standards.task, /CRITERIA/);
+    assert.doesNotMatch(spec.task, /RULES/);
+    assert.equal(spec.task.includes("CRITERIA"), Boolean(laneTasks.spec));
+  }
 
   assert.throws(
     () => prepareDispatchRequest(registry, registry.skills["matt-code-review"], "shared", ROOT, { lanes: ["unknown"] }),
